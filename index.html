@@ -303,6 +303,22 @@ footer h2,footer h3,footer a{color:#fff}
 @media (max-width:760px){.who-grid,.reel .main{grid-template-columns:minmax(0,1fr)}.who-tabs{grid-template-columns:1fr 1fr;gap:.5rem;border:0}.who-btn{border:1px solid var(--line);border-radius:4px;font-size:1.05rem;padding:.75rem}}
 .opening{background:var(--mist)}
 .opening+section{padding-top:clamp(3.5rem,7vw,6.5rem)}
+/* phone alignment */
+@media (max-width:760px){
+  .reel{grid-template-columns:minmax(0,1fr)}
+  .words li{flex-direction:column;align-items:flex-start}
+  .tabs{display:grid;grid-template-columns:1fr 1fr}
+}
+@media (max-width:420px){
+  .controls{grid-template-columns:repeat(4,1fr)}
+  .controls .pause{grid-column:1/-1;justify-self:start}
+}
+@media (max-width:359px){
+  .nav-logo small{font-size:.66rem;white-space:nowrap}
+  .nav-logo img{width:34px;height:34px}
+  .actions{flex-direction:column;align-items:stretch}
+  .who-btn{font-size:.95rem;white-space:nowrap;padding-inline:.6rem;gap:.4rem}
+}
 </style>
 </head>
 <body>
