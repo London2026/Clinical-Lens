@@ -294,7 +294,8 @@ footer h2,footer h3,footer a{color:#fff}
 .who-panel ul{margin:.5rem 0 1.5rem 1.2rem}
 .who-note{margin-top:2rem;max-width:52rem;color:var(--soft)}
 .reel{grid-template-columns:1fr 1fr}
-.reel .main{grid-column:1/-1;grid-row:auto;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:stretch;background:var(--navy);border-radius:6px;overflow:hidden}
+.reel .slide:first-child{grid-column:1/-1}
+.reel .main{grid-row:auto;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:stretch;background:var(--navy);border-radius:6px;overflow:hidden}
 .reel .main .screen{border-radius:0;align-self:center}
 .reel .main figcaption{margin:0;padding:clamp(1.25rem,3vw,2.5rem);color:#dbe6ee;display:flex;flex-direction:column;justify-content:center;gap:.9rem;font-weight:400;font-size:1.05rem}
 .reel .main strong{color:#fff;font-size:clamp(1.4rem,2.4vw,2rem);line-height:1.15}
@@ -319,6 +320,78 @@ footer h2,footer h3,footer a{color:#fff}
   .actions{flex-direction:column;align-items:stretch}
   .who-btn{font-size:.95rem;white-space:nowrap;padding-inline:.6rem;gap:.4rem}
 }
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+
+.lenis [data-lenis-prevent],
+.lenis [data-lenis-prevent-wheel],
+.lenis [data-lenis-prevent-touch],
+.lenis [data-lenis-prevent-keyboard],
+.lenis [data-lenis-prevent-vertical],
+.lenis [data-lenis-prevent-horizontal] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+.lenis.lenis-autoToggle {
+  transition-property: overflow;
+  transition-duration: 1ms;
+  transition-behavior: allow-discrete;
+}
+
+/* press feedback: instant on touch-down */
+button,a.btn,.tab-btn,.who-btn,.play{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.btn,.tab-btn,.who-btn,.nav-toggle,.controls button,#back-to-top{transition:transform .18s ease-out,background-color .18s}
+.play-mark{transition:transform .18s ease-out,background-color .18s}
+.btn:active,.tab-btn:active,.who-btn:active,.nav-toggle:active,.controls button:active,#back-to-top:active{transform:scale(.97);transition-duration:.05s}
+.play:active .play-mark{transform:scale(.9);transition-duration:.05s}
+/* header as a translucent layer, with a soft edge instead of a rule */
+.nav{background:#ffffffd1;-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);border-bottom:0;transition:box-shadow .25s}
+.nav.scrolled{box-shadow:0 1px 0 #06304f14,0 10px 24px -18px #06304f66}
+/* type: tighter as it grows */
+h1{letter-spacing:-.028em;line-height:1.08}
+h2{letter-spacing:-.018em}
+h2.big{letter-spacing:-.03em;line-height:1.06}
+.who-panel.active{animation:appear .25s ease-out}
+@keyframes appear{from{opacity:0}}
+@media (max-width:760px){
+  /* the menu grows from the button that opens it, and leaves the same way */
+  .nav-links{display:flex;visibility:hidden;opacity:0;transform:scale(.96) translateY(-.4rem);transform-origin:calc(100% - 3rem) 0;transition:opacity .2s ease-out,transform .25s cubic-bezier(.2,.8,.2,1),visibility 0s .25s;box-shadow:0 24px 40px -28px #06304f80;overscroll-behavior:contain}
+  .nav-links.open{visibility:visible;opacity:1;transform:none;transition-delay:0s}
+}
+@media (prefers-reduced-motion:reduce){.nav-links,.nav-links.open{transform:none}.who-panel.active{animation:none}}
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more){.nav{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}}
+
+/* films: a grid on wide screens, a swipe slider on phones */
+.slide{min-width:0}
+.slide-nav{display:none}
+.slide-nav button{width:2.75rem;height:2.75rem;border-radius:50%;border:2px solid var(--navy);background:none;color:var(--navy);font:700 1.5rem/1 Atkinson,system-ui,sans-serif;cursor:pointer;touch-action:manipulation;transition:transform .18s ease-out}
+.slide-nav button:active{transform:scale(.94)}
+.slide-nav button:disabled{opacity:.35;cursor:default}
+@media (max-width:760px){
+  .opening{overflow:clip}
+  .reel.slider{display:flex;gap:0;align-items:flex-start;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+  .reel.slider .slide{flex:0 0 88%;padding-right:.75rem}
+  .reel.slider img{-webkit-user-drag:none}
+  .slide-nav{display:flex;align-items:center;gap:1rem;margin-top:1rem}
+}
+@media (min-width:761px){.reel .slide{transform:none!important}}
+/* slider cards share one height */
+@media (max-width:760px){
+  .reel.slider{align-items:stretch}
+  .reel.slider .slide>*{height:100%;margin:0}
+  .reel.slider .slide>:not(.main){background:#fff;border-radius:8px;overflow:hidden}
+  .reel.slider .slide>:not(.main)>:last-child{padding:0 .9rem 1rem}
+}
 </style>
 </head>
 <body>
@@ -329,7 +402,7 @@ footer h2,footer h3,footer a{color:#fff}
     <span><strong>Clinical Lens</strong><small>Community Interest Company</small></span>
   </a>
   <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
-  <nav id="nav-links" class="nav-links" aria-label="Main"><a href="#" data-page="home" onclick="showPage('home')" aria-current="page">Home</a><a href="#" data-page="about" onclick="showPage('about')">About</a><a href="#" data-page="videos" onclick="showPage('videos')">Videos</a><a href="#" data-page="services" onclick="showPage('services')">Work With Us</a><a href="#" data-page="contact" onclick="showPage('contact')">Contact</a></nav>
+  <nav id="nav-links" class="nav-links" aria-label="Main" data-lenis-prevent><a href="#" data-page="home" onclick="showPage('home')" aria-current="page">Home</a><a href="#" data-page="about" onclick="showPage('about')">About</a><a href="#" data-page="videos" onclick="showPage('videos')">Videos</a><a href="#" data-page="services" onclick="showPage('services')">Work With Us</a><a href="#" data-page="contact" onclick="showPage('contact')">Contact</a></nav>
 </header>
 
 <main>
@@ -402,7 +475,7 @@ footer h2,footer h3,footer a{color:#fff}
   <section class="opening wrap">
     <h2>Our latest films</h2>
     <div class="reel">
-      <figure class="film main">
+      <div class="slide"><figure class="film main">
           <div class="screen">
             <a class="play" href="https://www.youtube.com/watch?v=Q1QVDYSVcHw" data-video="Q1QVDYSVcHw" data-params="rel=0&modestbranding=1&color=white" data-title="Understanding Mental Health – For Everyone">
               <img src="assets/mental-health.jpg" srcset="assets/mental-health-s.jpg 640w, assets/mental-health.jpg 1280w" sizes="(max-width: 760px) 100vw, 800px" alt="" width="1280" height="720">
@@ -411,8 +484,8 @@ footer h2,footer h3,footer a{color:#fff}
             </a>
           </div>
           <figcaption><span class="topic">Mental Health</span><strong>Understanding Mental Health – For Everyone</strong><span>A plain-English film about mental health, for everyone.</span></figcaption>
-        </figure>
-      <figure class="film ">
+        </figure></div>
+      <div class="slide"><figure class="film ">
           <div class="screen">
             <a class="play" href="https://www.youtube.com/watch?v=-5ThQBWCom8" data-video="-5ThQBWCom8" data-params="rel=0&modestbranding=1" data-title="Understanding Anxiety – What's Really Happening">
               <img src="assets/anxiety.jpg" srcset="assets/anxiety-s.jpg 640w, assets/anxiety.jpg 1280w" sizes="(max-width: 760px) 100vw, 800px" alt="" width="1280" height="720">
@@ -421,8 +494,8 @@ footer h2,footer h3,footer a{color:#fff}
             </a>
           </div>
           <figcaption>Understanding Anxiety – What's Really Happening</figcaption>
-        </figure>
-      <figure class="film ">
+        </figure></div>
+      <div class="slide"><figure class="film ">
           <div class="screen">
             <a class="play" href="https://www.youtube.com/watch?v=1DI7QPMKYjw" data-video="1DI7QPMKYjw" data-params="rel=0&modestbranding=1" data-title="Diabetes Prevention: Small Changes, Big Impact">
               <img src="assets/diabetes.jpg" srcset="assets/diabetes-s.jpg 640w, assets/diabetes.jpg 1280w" sizes="(max-width: 760px) 100vw, 800px" alt="" width="1280" height="720">
@@ -431,8 +504,9 @@ footer h2,footer h3,footer a{color:#fff}
             </a>
           </div>
           <figcaption>Diabetes Prevention: Small Changes, Big Impact</figcaption>
-        </figure>
+        </figure></div>
     </div>
+    <div class="slide-nav"><button type="button" data-slide="-1" aria-label="Previous film">&#8249;</button><span aria-live="polite">1 of 3</span><button type="button" data-slide="1" aria-label="Next film">&#8250;</button></div>
     <p class="reel-note">These three films are AI-assisted. <a href="#" onclick="showPage('videos')">Browse all videos</a></p>
   </section>
 
@@ -682,7 +756,7 @@ footer h2,footer h3,footer a{color:#fff}
             <option>General enquiry</option>
           </select>
         </label>
-        <label>Your message *<textarea name="message" rows="6" placeholder="Tell us about your project or question..." required></textarea></label>
+        <label>Your message *<textarea data-lenis-prevent name="message" rows="6" placeholder="Tell us about your project or question..." required></textarea></label>
         <button type="submit" class="form-submit btn btn-solid">Send Message</button>
         <p id="form-success" role="status" style="display:none">Thank you for your message! We'll be in touch within 2 working days.</p>
         <p id="form-error" role="alert" style="display:none">Something went wrong. Please email us directly at hello@clinicallens.co.uk</p>
@@ -719,6 +793,8 @@ footer h2,footer h3,footer a{color:#fff}
 <div id="scroll-progress" aria-hidden="true"></div>
 <button type="button" id="back-to-top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6M6 11l6-6 6 6"/></svg></button>
 
+<script src="assets/lenis.min.js"></script>
+<script src="assets/smooothy.min.js"></script>
 <script src="assets/gsap.min.js"></script>
 <script src="assets/Flip.min.js"></script>
 <script src="assets/ScrollTrigger.min.js"></script>
@@ -727,6 +803,13 @@ footer h2,footer h3,footer a{color:#fff}
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const behaviour = () => reduced.matches ? 'auto' : 'smooth';
 const nav = document.querySelector('.nav');
+/* Smooth wheel and trackpad scrolling. Touch stays native; reduced motion is respected by default. */
+const lenis = window.Lenis ? new Lenis({ autoRaf: true }) : null;
+if (lenis && window.ScrollTrigger) lenis.on('scroll', ScrollTrigger.update);
+function toTop(immediate) {
+  if (lenis) lenis.scrollTo(0, { immediate, force: true, duration: 0.8, easing: t => 1 - Math.pow(1 - t, 4) });
+  else window.scrollTo({ top: 0, behavior: immediate ? 'instant' : behaviour() });
+}
 const navToggle = document.querySelector('.nav-toggle');
 const navLinks = document.getElementById('nav-links');
 const progressBar = document.getElementById('scroll-progress');
@@ -827,7 +910,8 @@ function showPage(page) {
     if (a.dataset.page === page) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
   });
-  window.scrollTo({ top: 0, behavior: 'instant' });
+  lenis?.resize();
+  toTop(true);
   animatePage();
   syncMaker();
 }
@@ -883,7 +967,7 @@ function onScroll() {
   nav.classList.toggle('scrolled', scrollY > 20);
   btt.classList.toggle('visible', scrollY > 400);
 }
-btt.addEventListener('click', () => window.scrollTo({ top: 0, behavior: behaviour() }));
+btt.addEventListener('click', () => toTop(false));
 addEventListener('scroll', onScroll, { passive: true });
 onScroll();
 animatePage();
@@ -977,6 +1061,70 @@ document.querySelectorAll('[data-enquire]').forEach(button => button.addEventLis
   }
   showPage('contact');
 }));
+
+/* ---- FILM SLIDER (phones): swipe or use the arrows. Desktop keeps the grid. ---- */
+(function () {
+  const reel = document.querySelector('.reel');
+  if (!window.Smooothy || !reel) return;       /* without it the films simply stack */
+  const phone = matchMedia('(max-width: 760px)');
+  const slides = [...reel.children];
+  const nav = document.querySelector('.slide-nav');
+  const [prev, next] = nav.querySelectorAll('button');
+  const count = nav.querySelector('span');
+  const last = slides.length - 1;
+  let slider, frame, index = 0, start = null, dragged = false;
+
+  const go = i => {
+    const to = Math.max(0, Math.min(last, i));
+    if (to !== index) stopFilms();
+    index = to;
+    slider.target = -to;
+    count.textContent = `${to + 1} of ${slides.length}`;
+    prev.disabled = to === 0;
+    next.disabled = to === last;
+  };
+  const loop = () => { slider.update(); frame = requestAnimationFrame(loop); };
+  const measure = () => {   /* one pixel of finger is one pixel of film */
+    const width = slides[0].offsetWidth;
+    if (width) slider.config.dragSensitivity = 1 / width;
+  };
+  function setup() {
+    cancelAnimationFrame(frame);
+    reel.classList.toggle('slider', phone.matches);
+    if (!phone.matches) {
+      if (slider) { slider.paused = true; slider.kill(); reel.style.cursor = ''; }
+      return;
+    }
+    if (!slider) slider = new Smooothy(reel, { infinite: false, snap: true, virtualScroll: { useKeyboard: false, useTouch: false } });
+    else { slider.init(); slider.paused = false; slider.resize(); }
+    slider.config.lerpFactor = reduced.matches ? 0.01 : 0.14;
+    measure();
+    index = 0;
+    go(0);
+    loop();
+  }
+  const point = e => (e.changedTouches || [e])[0];
+  const down = e => { if (!phone.matches) return; measure(); start = { x: point(e).clientX, y: point(e).clientY, t: e.timeStamp }; dragged = false; };
+  const up = e => {
+    if (!start || !phone.matches) return;
+    const dx = point(e).clientX - start.x, dy = point(e).clientY - start.y;
+    const speed = Math.abs(dx) / Math.max(1, e.timeStamp - start.t);
+    start = null;
+    dragged = Math.abs(dx) > 8;
+    if (!dragged || Math.abs(dy) > Math.abs(dx)) return go(index);
+    /* a quick flick or a long drag moves on one film */
+    go(Math.abs(dx) > slides[0].offsetWidth / 3 || speed > 0.35 ? index - Math.sign(dx) : index);
+  };
+  reel.addEventListener('touchstart', down, { passive: true });
+  reel.addEventListener('mousedown', down);
+  addEventListener('touchend', up);
+  addEventListener('mouseup', up);
+  reel.addEventListener('click', e => { if (dragged) { e.preventDefault(); e.stopPropagation(); dragged = false; } }, true);
+  reel.addEventListener('focusin', e => { if (slider && phone.matches && !start) go(slides.indexOf(e.target.closest('.slide'))); });
+  nav.addEventListener('click', e => { const b = e.target.closest('button'); if (b && slider) go(index + Number(b.dataset.slide)); });
+  phone.addEventListener('change', setup);
+  setup();
+})();
 </script>
 </body>
 </html>
