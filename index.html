@@ -4,9 +4,19 @@
 <script>document.documentElement.classList.add('js')</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Clinical Lens CIC — Health Education Through Film and Animation</title>
+<title>Health Education Videos and Animation, UK | Clinical Lens CIC</title>
 <meta name="description" content="Clinical Lens CIC films, edits and animates health education videos for the NHS, councils, charities and care homes.">
 <link rel="icon" href="assets/logo-mark.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Clinical Lens CIC">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Health Education Videos and Animation, UK | Clinical Lens CIC">
+<meta property="og:description" content="Clinical Lens CIC films, edits and animates health education videos for the NHS, councils, charities and care homes.">
+<meta property="og:url" content="https://www.clinicallens.co.uk/">
+<meta property="og:image" content="https://www.clinicallens.co.uk/assets/care-home.jpg">
+<meta property="og:image:width" content="1672">
+<meta property="og:image:height" content="941">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/atkinson-700.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Atkinson;font-weight:400;font-display:swap;src:url(assets/atkinson-400.woff2) format('woff2')}
@@ -392,17 +402,22 @@ h2.big{letter-spacing:-.03em;line-height:1.06}
   .reel.slider .slide>:not(.main){background:#fff;border-radius:8px;overflow:hidden}
   .reel.slider .slide>:not(.main)>:last-child{padding:0 .9rem 1rem}
 }
+.form-note{font-size:.95rem;margin:0}
+.form-note a,.prose a{color:inherit}
+.prose{max-width:46rem}
+.prose h2{font-size:1.35rem;margin:2rem 0 .5rem}
+.prose h2:first-child{margin-top:0}
 </style>
 </head>
 <body>
 
 <header class="nav">
-  <a href="#" class="nav-logo" onclick="showPage('home')">
+  <a href="/" class="nav-logo" onclick="showPage('home')">
     <img src="assets/logo-mark.png" alt="" width="40" height="40">
     <span><strong>Clinical Lens</strong><small>Community Interest Company</small></span>
   </a>
   <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
-  <nav id="nav-links" class="nav-links" aria-label="Main" data-lenis-prevent><a href="#" data-page="home" onclick="showPage('home')" aria-current="page">Home</a><a href="#" data-page="about" onclick="showPage('about')">About</a><a href="#" data-page="videos" onclick="showPage('videos')">Videos</a><a href="#" data-page="services" onclick="showPage('services')">Work With Us</a><a href="#" data-page="contact" onclick="showPage('contact')">Contact</a></nav>
+  <nav id="nav-links" class="nav-links" aria-label="Main" data-lenis-prevent><a href="/" data-page="home" onclick="showPage('home')" aria-current="page">Home</a><a href="/about" data-page="about" onclick="showPage('about')">About</a><a href="/videos" data-page="videos" onclick="showPage('videos')">Videos</a><a href="/work-with-us" data-page="services" onclick="showPage('services')">Work With Us</a><a href="/contact" data-page="contact" onclick="showPage('contact')">Contact</a></nav>
 </header>
 
 <main>
@@ -412,7 +427,7 @@ h2.big{letter-spacing:-.03em;line-height:1.06}
       <div>
         <h1>Health education through <span class="mark">film and animation</span></h1>
         <p class="lede">Health information that is clear and easy to follow, for everyone in the UK, especially those who need it most.</p>
-        <div class="actions"><a href="#" class="btn btn-solid" onclick="showPage('services')">Work with us</a><a href="#" class="btn btn-line" onclick="showPage('contact')">Contact us</a></div>
+        <div class="actions"><a href="/work-with-us" class="btn btn-solid" onclick="showPage('services')">Work with us</a><a href="/contact" class="btn btn-line" onclick="showPage('contact')">Contact us</a></div>
       </div>
       <div class="maker">
         <div class="monitor" role="img" aria-label="How we make a video: we film it, edit it, add animation and captions, then deliver it ready to share">
@@ -507,7 +522,7 @@ h2.big{letter-spacing:-.03em;line-height:1.06}
         </figure></div>
     </div>
     <div class="slide-nav"><button type="button" data-slide="-1" aria-label="Previous film">&#8249;</button><span aria-live="polite">1 of 3</span><button type="button" data-slide="1" aria-label="Next film">&#8250;</button></div>
-    <p class="reel-note">These three films are AI-assisted. <a href="#" onclick="showPage('videos')">Browse all videos</a></p>
+    <p class="reel-note">These three films are AI-assisted. <a href="/videos" onclick="showPage('videos')">Browse all videos</a></p>
   </section>
 
   <section class="studio">
@@ -528,7 +543,7 @@ h2.big{letter-spacing:-.03em;line-height:1.06}
         <li><h3>We animate it</h3><p>AI-assisted animation, added where it makes a health topic easier to understand.</p></li>
       </ol>
       <p>For NHS teams, councils, charities, care homes and community organisations.</p>
-      <div class="actions"><a href="#" class="btn btn-solid" onclick="showPage('contact')">Ask about filming</a></div>
+      <div class="actions"><a href="/contact" class="btn btn-solid" onclick="showPage('contact')">Ask about filming</a></div>
     </div>
   </section>
 
@@ -563,7 +578,7 @@ h2.big{letter-spacing:-.03em;line-height:1.06}
     <div class="wrap">
       <h2 class="big">Health literacy shouldn't be a privilege</h2>
       <p>Everyone deserves clear, accurate health information, whatever their language, background or digital access.</p>
-      <div class="actions"><a href="#" class="btn btn-solid" onclick="showPage('services')">Work with us</a><a href="#" class="btn btn-line" onclick="showPage('about')">Our story</a></div>
+      <div class="actions"><a href="/work-with-us" class="btn btn-solid" onclick="showPage('services')">Work with us</a><a href="/about" class="btn btn-line" onclick="showPage('about')">Our story</a></div>
     </div>
   </section>
 
@@ -677,7 +692,7 @@ h2.big{letter-spacing:-.03em;line-height:1.06}
     <div class="wrap">
       <h2 class="big">Have a topic in mind?</h2>
       <p>We make health education videos for NHS Trusts, councils, charities and care homes.</p>
-      <div class="actions"><a href="#" class="btn btn-solid" onclick="showPage('services')">Work with us</a><a href="#" class="btn btn-line" onclick="showPage('contact')">Get in touch</a></div>
+      <div class="actions"><a href="/work-with-us" class="btn btn-solid" onclick="showPage('services')">Work with us</a><a href="/contact" class="btn btn-line" onclick="showPage('contact')">Get in touch</a></div>
     </div>
   </section>
 </div>
@@ -719,7 +734,7 @@ h2.big{letter-spacing:-.03em;line-height:1.06}
         <li><h3>Delivery and impact</h3><p>You get the content in your preferred format, ready to share on your channels.</p></li>
       </ol>
       <p>Let's talk about how Clinical Lens CIC can help you communicate health information.</p>
-      <div class="actions"><a href="#" class="btn btn-solid" onclick="showPage('contact')">Get in touch</a></div>
+      <div class="actions"><a href="/contact" class="btn btn-solid" onclick="showPage('contact')">Get in touch</a></div>
     </div>
   </section>
 </div>
@@ -757,6 +772,17 @@ h2.big{letter-spacing:-.03em;line-height:1.06}
           </select>
         </label>
         <label>Your message *<textarea data-lenis-prevent name="message" rows="6" placeholder="Tell us about your project or question..." required></textarea></label>
+        <label>How did you hear about us? (optional)
+          <select name="heard_about">
+            <option value="">Please select...</option>
+            <option>TikTok</option>
+            <option>Google search</option>
+            <option>Someone recommended you</option>
+            <option>Other social media</option>
+            <option>Other</option>
+          </select>
+        </label>
+        <p class="form-note">We use your details to reply to you. Read our <a href="/privacy" onclick="showPage('privacy')">privacy notice</a>.</p>
         <button type="submit" class="form-submit btn btn-solid">Send Message</button>
         <p id="form-success" role="status" style="display:none">Thank you for your message! We'll be in touch within 2 working days.</p>
         <p id="form-error" role="alert" style="display:none">Something went wrong. Please email us directly at hello@clinicallens.co.uk</p>
@@ -773,6 +799,29 @@ h2.big{letter-spacing:-.03em;line-height:1.06}
     </div>
   </section>
 </div>
+<div id="page-privacy" class="page">
+  <section class="page-head t-sky">
+    <div class="wrap"><h1>Privacy notice</h1><p class="lede">What we do with your details. Last updated 30 December 2026.</p></div>
+  </section>
+  <section>
+    <div class="wrap prose">
+      <h2>Who we are</h2>
+      <p>Clinical Lens CIC, company number 17201306, 20 Clayponds Avenue, Brentford, TW8 9QG. We decide how your details are used. Contact us at <a href="mailto:hello@clinicallens.co.uk">hello@clinicallens.co.uk</a>.</p>
+      <h2>What we collect</h2>
+      <p>When you use our contact form: your name, email address, organisation if you give it, what you need help with, your message and how you heard about us. When you email us: whatever you send. Please do not send health information about yourself or anyone else.</p>
+      <h2>Why we use it</h2>
+      <p>To reply to you, prepare a quote and carry out work you ask for. Our legal basis is our legitimate interest in answering enquiries, and taking steps towards a contract with you. We do not sell your details or add you to a mailing list.</p>
+      <h2>Who helps us handle it</h2>
+      <p>Web3Forms delivers contact form messages to our email. Vercel and Cloudflare host and protect this website and may record technical details such as your IP address. Some of these companies may process data outside the UK.</p>
+      <h2>Films on this site</h2>
+      <p>Our films are played by YouTube. Nothing loads from YouTube until you press play. After that, YouTube (Google) may set cookies and collect information under its own privacy policy.</p>
+      <h2>How long we keep it</h2>
+      <p>If no work follows, we delete enquiries within 12 months. If we work together, we keep records for as long as the law requires.</p>
+      <h2>Your rights</h2>
+      <p>You can ask to see, correct or delete your details, or object to how we use them. Email us and we will reply within one month. You can also complain to the <a href="https://ico.org.uk/make-a-complaint/">Information Commissioner's Office</a>.</p>
+    </div>
+  </section>
+</div>
 </main>
 
 <footer>
@@ -780,14 +829,15 @@ h2.big{letter-spacing:-.03em;line-height:1.06}
     <div>
       <h2>Clinical Lens CIC</h2>
       <p>Health education through film, animation and AI, making healthcare information accessible for all communities across the UK.</p>
-      <p>Registered Community Interest Company · England &amp; Wales</p>
+      <p>Community Interest Company registered in England &amp; Wales, company number 17201306.<br>Registered office: 20 Clayponds Avenue, Brentford, TW8 9QG.</p>
+      <p><a href="/privacy" onclick="showPage('privacy')">Privacy notice</a></p>
     </div>
-    <div><h3>Pages</h3><a href="#" onclick="showPage('home')">Home</a><a href="#" onclick="showPage('about')">About us</a><a href="#" onclick="showPage('videos')">Our videos</a><a href="#" onclick="showPage('services')">Services</a></div>
-    <div><h3>Topics</h3><a href="#" onclick="showTopic('mental')">Mental Health</a><a href="#" onclick="showTopic('preventive')">Preventive Health</a><a href="#" onclick="showTopic('mental')">Wellbeing</a><a href="#" onclick="showTopic('awareness')">NHS Services</a></div>
-    <div><h3>Services</h3><a href="#" onclick="showPage('services')">Health Videos</a><a href="#" onclick="showPage('services')">Animation</a><a href="#" onclick="showPage('services')">Campaigns</a><a href="#" onclick="showPage('services')">Workshops</a></div>
-    <div><h3>Contact</h3><a href="#" onclick="showPage('contact')">Get in Touch</a><a href="mailto:hello@clinicallens.co.uk">hello@clinicallens.co.uk</a><a href="#" onclick="showPage('services')">Work With Us</a></div>
+    <div><h3>Pages</h3><a href="/" onclick="showPage('home')">Home</a><a href="/about" onclick="showPage('about')">About us</a><a href="/videos" onclick="showPage('videos')">Our videos</a><a href="/work-with-us" onclick="showPage('services')">Services</a></div>
+    <div><h3>Topics</h3><a href="/videos" onclick="showTopic('mental')">Mental Health</a><a href="/videos" onclick="showTopic('preventive')">Preventive Health</a><a href="/videos" onclick="showTopic('mental')">Wellbeing</a><a href="/videos" onclick="showTopic('awareness')">NHS Services</a></div>
+    <div><h3>Services</h3><a href="/work-with-us" onclick="showPage('services')">Health Videos</a><a href="/work-with-us" onclick="showPage('services')">Animation</a><a href="/work-with-us" onclick="showPage('services')">Campaigns</a><a href="/work-with-us" onclick="showPage('services')">Workshops</a></div>
+    <div><h3>Contact</h3><a href="/contact" onclick="showPage('contact')">Get in Touch</a><a href="mailto:hello@clinicallens.co.uk">hello@clinicallens.co.uk</a><a href="/work-with-us" onclick="showPage('services')">Work With Us</a></div>
   </div>
-  <p class="wrap copyright">© 2025 Clinical Lens CIC. All rights reserved.</p>
+  <p class="wrap copyright">© 2026 Clinical Lens CIC. All rights reserved.</p>
 </footer>
 
 <div id="scroll-progress" aria-hidden="true"></div>
@@ -902,7 +952,28 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && navLinks.classList.contains('open')) { closeMenu(); navToggle.focus(); }
 });
 
-function showPage(page) {
+const ROUTES = {"home": "/", "about": "/about", "videos": "/videos", "services": "/work-with-us", "contact": "/contact", "privacy": "/privacy"};
+const META = {"home": ["Health Education Videos and Animation, UK | Clinical Lens CIC", "Clinical Lens CIC films, edits and animates health education videos for the NHS, councils, charities and care homes."], "about": ["About Us: Healthcare and Filmmaking | Clinical Lens CIC", "Who we are: a Community Interest Company combining healthcare experience and filmmaking to make health information easier to understand."], "videos": ["Health Education Videos and Animations | Clinical Lens CIC", "Watch health education videos and animations on mental health, anxiety and diabetes prevention."], "services": ["Health Video Production for Care Homes, Charities and NHS | Clinical Lens", "Health video production: filming, editing and AI-assisted animation for care homes, charities, councils and NHS teams in England."], "contact": ["Contact Us About a Health Video | Clinical Lens CIC", "Ask about a health education video, animation or filming for your organisation."], "privacy": ["Privacy Notice | Clinical Lens CIC", "How Clinical Lens CIC uses the details you send us."]};
+const pageFromPath = () => Object.keys(ROUTES).find(p => ROUTES[p] === location.pathname) || 'home';
+function applyMeta(page) {
+  const [title, description] = META[page];
+  document.title = title;
+  document.querySelector('meta[name="description"]').content = description;
+  let link = document.querySelector('link[rel="canonical"]');
+  if (!link) { link = document.head.appendChild(document.createElement('link')); link.rel = 'canonical'; }
+  link.href = 'https://www.clinicallens.co.uk' + ROUTES[page];
+}
+/* page links are real addresses: ctrl or cmd click opens them in a new tab */
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="/"]');
+  if (!a) return;
+  if (e.metaKey || e.ctrlKey || e.shiftKey) e.stopPropagation();
+  else e.preventDefault();
+}, true);
+addEventListener('popstate', () => showPage(pageFromPath(), false));
+function showPage(page, push = true) {
+  applyMeta(page);
+  if (push && location.protocol.startsWith('http') && location.pathname !== ROUTES[page]) history.pushState(null, '', ROUTES[page]);
   stopFilms();
   closeMenu();
   document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === 'page-' + page));
@@ -1125,6 +1196,9 @@ document.querySelectorAll('[data-enquire]').forEach(button => button.addEventLis
   phone.addEventListener('change', setup);
   setup();
 })();
+
+/* open the page named in the address */
+showPage(pageFromPath(), false);
 </script>
 </body>
 </html>

@@ -1,0 +1,16 @@
+{
+  "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/(about|videos|work-with-us|contact|privacy)",
+      "destination": "/index.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    }
+  ]
+}
